@@ -1,0 +1,16 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+Disallow: /includes/
+Disallow: /settings.php
+Disallow: /notifications.php
+Disallow: /feed.php
+Disallow: /buddies.php
+Disallow: /messages.php
+Disallow: /forgot-password.php
+Disallow: /reset-password.php
+Disallow: /install.php
+Disallow: /unsubscribe.php
+
+Sitemap: https://www.bosketsalimentos.com/sitemap.php
