@@ -1,0 +1,15 @@
+{
+  "name": "bosketsalimentos-modern",
+  "version": "1.0.0",
+  "description": "Bosket's Alimentos — modern PHP + Tailwind CSS + Alpine.js rewrite",
+  "scripts": {
+    "build": "tailwindcss -i src/css/app.css -o public_html/assets/css/app.min.css --minify",
+    "watch": "tailwindcss -i src/css/app.css -o public_html/assets/css/app.min.css --watch",
+    "sanity": "cd sanity && npx sanity dev"
+  },
+  "devDependencies": {
+    "@tailwindcss/forms": "^0.5.7",
+    "@tailwindcss/typography": "^0.5.13",
+    "tailwindcss": "^3.4.4"
+  }
+}

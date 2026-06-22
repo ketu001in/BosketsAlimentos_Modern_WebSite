@@ -1,0 +1,199 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Google Fonts ─────────────────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,500&family=Inter:wght@400;500;600;700&display=swap');
+
+/* ── Base layer overrides ─────────────────────────────────────────────────── */
+@layer base {
+  html {
+    @apply scroll-smooth;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+  body {
+    @apply bg-white text-slate-800 antialiased;
+  }
+  .dark body {
+    @apply bg-slate-950 text-slate-100;
+  }
+  h1, h2, h3, h4 {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+  a {
+    @apply transition-colors duration-150;
+  }
+  img {
+    @apply max-w-full;
+  }
+}
+
+/* ── Component layer ──────────────────────────────────────────────────────── */
+@layer components {
+
+  /* Buttons */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-sm transition-all duration-200 cursor-pointer select-none border border-transparent;
+  }
+  .btn-primary {
+    @apply btn bg-brand-700 text-white hover:bg-brand-800 active:scale-95 shadow-sm;
+  }
+  .btn-accent {
+    @apply btn bg-accent-500 text-white hover:bg-accent-600 active:scale-95 shadow-sm;
+  }
+  .btn-outline {
+    @apply btn border-brand-700 text-brand-700 hover:bg-brand-50 dark:border-brand-400 dark:text-brand-400 dark:hover:bg-brand-950;
+  }
+  .btn-ghost {
+    @apply btn text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800;
+  }
+  .btn-danger {
+    @apply btn bg-red-600 text-white hover:bg-red-700 active:scale-95;
+  }
+  .btn-sm {
+    @apply px-3 py-1.5 text-xs rounded-lg;
+  }
+  .btn-lg {
+    @apply px-7 py-3.5 text-base rounded-2xl;
+  }
+
+  /* Cards */
+  .card {
+    @apply bg-white dark:bg-slate-900 rounded-2xl shadow-card border border-slate-100 dark:border-slate-800 overflow-hidden transition-all duration-200;
+  }
+  .card:hover {
+    @apply shadow-card-hover -translate-y-0.5;
+  }
+
+  /* Recipe card image */
+  .recipe-card-img {
+    @apply aspect-[16/10] w-full object-cover bg-brand-50 dark:bg-brand-950;
+  }
+
+  /* Form inputs */
+  .input {
+    @apply w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-400 focus:border-transparent transition text-sm;
+  }
+  .input-error {
+    @apply border-red-400 focus:ring-red-400;
+  }
+  .label {
+    @apply block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5;
+  }
+  .field {
+    @apply flex flex-col gap-1;
+  }
+
+  /* Pills / badges */
+  .pill {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold;
+  }
+  .pill-green {
+    @apply pill bg-brand-100 text-brand-800 dark:bg-brand-900 dark:text-brand-200;
+  }
+  .pill-orange {
+    @apply pill bg-orange-100 text-orange-800 dark:bg-orange-900 dark:text-orange-200;
+  }
+  .pill-gray {
+    @apply pill bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300;
+  }
+  .pill-red {
+    @apply pill bg-red-100 text-red-700 dark:bg-red-900 dark:text-red-300;
+  }
+
+  /* Section layout */
+  .section {
+    @apply py-12 md:py-16;
+  }
+  .section-head {
+    @apply flex items-baseline justify-between gap-4 mb-8;
+  }
+  .section-title {
+    @apply text-2xl md:text-3xl font-semibold text-slate-900 dark:text-white;
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+
+  /* Nav */
+  .nav-link {
+    @apply text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-brand-700 dark:hover:text-brand-400 transition-colors duration-150 px-1 py-0.5;
+  }
+  .nav-link-active {
+    @apply text-brand-700 dark:text-brand-400;
+  }
+
+  /* Panel (admin / auth) */
+  .panel {
+    @apply bg-white dark:bg-slate-900 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-card p-6 md:p-8;
+  }
+
+  /* Flash messages */
+  .flash {
+    @apply px-4 py-3 rounded-xl text-sm font-medium mb-4;
+  }
+  .flash-success { @apply flash bg-green-50 text-green-800 border border-green-200; }
+  .flash-error   { @apply flash bg-red-50 text-red-800 border border-red-200; }
+  .flash-info    { @apply flash bg-blue-50 text-blue-800 border border-blue-200; }
+
+  /* Notification item */
+  .notif-item {
+    @apply flex items-start gap-3 px-4 py-3 border-b border-slate-100 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors;
+  }
+  .notif-item.unread {
+    @apply bg-brand-50/60 dark:bg-brand-950/40;
+  }
+
+  /* Admin nav */
+  .admin-nav-link {
+    @apply flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-brand-50 dark:hover:bg-brand-950 hover:text-brand-700 dark:hover:text-brand-400 transition-all;
+  }
+  .admin-nav-link.active {
+    @apply bg-brand-700 text-white hover:bg-brand-800 dark:hover:bg-brand-800 dark:text-white;
+  }
+
+  /* Mod tabs */
+  .mod-tab {
+    @apply px-4 py-2.5 text-sm font-semibold rounded-t-xl border border-slate-200 dark:border-slate-700 border-b-0 text-slate-500 dark:text-slate-400 hover:text-brand-700 dark:hover:text-brand-400 transition-colors relative top-px;
+  }
+  .mod-tab.active {
+    @apply bg-white dark:bg-slate-900 text-brand-700 dark:text-brand-400 border-b-white dark:border-b-slate-900;
+  }
+
+  /* Gallery masonry */
+  .gallery-masonry {
+    @apply columns-2 md:columns-3 gap-3;
+  }
+  .gallery-item {
+    @apply break-inside-avoid mb-3 rounded-xl overflow-hidden relative cursor-zoom-in;
+  }
+
+  /* Star recipe ribbon */
+  .star-ribbon {
+    @apply flex items-center gap-3 md:gap-4 py-2.5;
+  }
+
+  /* Skeleton loader */
+  .skeleton {
+    @apply animate-pulse bg-slate-200 dark:bg-slate-700 rounded-xl;
+  }
+}
+
+/* ── Utility layer ────────────────────────────────────────────────────────── */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .font-display {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+  /* Gradient text */
+  .text-gradient {
+    @apply bg-gradient-to-r from-brand-700 to-brand-500 bg-clip-text text-transparent;
+  }
+  /* Glass card */
+  .glass {
+    @apply bg-white/80 dark:bg-slate-900/80 backdrop-blur-md;
+  }
+  /* Scrollbar hide */
+  .scrollbar-hide::-webkit-scrollbar { display: none; }
+  .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+}

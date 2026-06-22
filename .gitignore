@@ -1,0 +1,10 @@
+node_modules/
+.env
+.env.local
+public_html/config.php
+public_html/uploads/
+sanity/.sanity/
+sanity/node_modules/
+*.log
+.DS_Store
+Thumbs.db
